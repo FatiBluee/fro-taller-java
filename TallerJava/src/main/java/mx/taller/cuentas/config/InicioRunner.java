@@ -8,8 +8,11 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Component
 public class InicioRunner implements CommandLineRunner{
+    
     @Override
     public void run(String... args) throws Exception {
         System.out.println("Aplicacion iniciada correctamente");
+        log.debug("DEBUG");
     }
+
 }
