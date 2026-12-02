@@ -1,8 +1,3 @@
-# Read Me First
-The following was discovered as part of building this project:
-
-* The original package name 'mx.taller.cuentas-api' is invalid and this project uses 'mx.taller.cuentas_api' instead.
-
 # Getting Started
 
 ### Reference Documentation
