@@ -10,8 +10,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import mx.taller.cuentas.service.impl.NumeroCuentaServiceImpl;
-
 @SpringBootTest 
 public class NumeroCuentaServiceContextTest {
 
