@@ -13,8 +13,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import jakarta.validation.constraints.AssertTrue;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
+import mx.taller.cuentas.exception.MontoInvalidoException;
 
 public class CuentaTest {
     private Cuenta cuenta; 
@@ -57,6 +59,16 @@ public class CuentaTest {
     }
 
     @Test 
+    @DisplayName("Ciclo 3: No recibe saldos negativos")
+    void saldoinicialNegativo() {
+        assertThrows(MontoInvalidoException.class,()-> new Cuenta (
+            "1805",
+            "Ana Maria",
+            new BigDecimal("-1"))
+        );
+    }
+
+    @Test 
     @DisplayName("Ciclo 8: Saldo insuficiente")
     void cargarMasQueElSaldoInsuficiente () {
         assertThrows(SaldoInsuficienteException.class, 
@@ -64,5 +76,7 @@ public class CuentaTest {
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
 
     }
+
+    
 
 }
