@@ -112,14 +112,12 @@ public class CuentaTest {
         );
     }
 
-
     @Test 
     @DisplayName("Ciclo 8: Saldo insuficiente")
     void cargarMasQueElSaldoInsuficiente () {
         assertThrows(SaldoInsuficienteException.class, 
             ()-> cuenta.cargar(new BigDecimal("100.01")));
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
-
     }
 
     
