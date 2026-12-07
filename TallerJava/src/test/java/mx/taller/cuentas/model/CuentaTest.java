@@ -73,7 +73,20 @@ public class CuentaTest {
         assertEquals(new BigDecimal("150.00"), cuenta.getSaldo());
     }
 
-
+    @Test 
+    @DisplayName("Ciclo 5: Abonar saldo negativo o cero lanza exception")
+    void validarMontoValidoEnAbonar(){
+        assertAll(
+            () -> assertThrows(
+                MontoInvalidoException.class,
+                () -> cuenta.abonar(new BigDecimal("0"))
+            ),
+            () -> assertThrows(
+                MontoInvalidoException.class,
+                () -> cuenta.abonar(new BigDecimal("-1"))
+            )
+        );
+    }
 
     @Test 
     @DisplayName("Ciclo 8: Saldo insuficiente")
