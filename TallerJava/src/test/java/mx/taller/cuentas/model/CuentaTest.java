@@ -89,6 +89,14 @@ public class CuentaTest {
     }
 
     @Test 
+    @DisplayName("Ciclo 6: Validar resta correcta con el metodo cargar")
+    void validarCargar(){
+        cuenta.cargar(new BigDecimal("30.00"));
+        assertEquals(new BigDecimal("70.00"), cuenta.getSaldo());
+    }
+
+    
+    @Test 
     @DisplayName("Ciclo 8: Saldo insuficiente")
     void cargarMasQueElSaldoInsuficiente () {
         assertThrows(SaldoInsuficienteException.class, 
