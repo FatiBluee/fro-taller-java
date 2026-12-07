@@ -7,7 +7,6 @@ import mx.taller.cuentas.enums.EstatusCuenta;
 import mx.taller.cuentas.exception.CuentaBloqueadaException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
-import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.util.MontoUtil;
 
 @Getter 
@@ -36,6 +35,10 @@ public class Cuenta {
         this.nombre = nombre;
         this.saldo = saldo;
         this.estatus = EstatusCuenta.ACTIVA;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public void bloquear() {
