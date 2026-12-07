@@ -129,11 +129,18 @@ public class CuentaTest {
     }
 
     @Test
-    @DisplayName("10. bloquear() deja la cuenta BLOQUEADA")
+    @DisplayName("Ciclo 10: metodo bloquear deja la cuenta BLOQUEADA")
     void bloquearDejaCuentaBloqueada() {
         cuenta.bloquear();
         assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
     }
     
+    @Test
+    @DisplayName("Ciclo 11: metodo desbloquear devuelve la cuenta a ACTIVA")
+    void desbloquearDevuelveCuentaAActiva() {
+        cuenta.bloquear();
+        cuenta.desbloquear();
+        assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
+    }
 
 }

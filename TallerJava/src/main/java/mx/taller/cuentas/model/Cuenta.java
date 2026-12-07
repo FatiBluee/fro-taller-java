@@ -42,7 +42,11 @@ public class Cuenta {
         this.estatus = EstatusCuenta.BLOQUEADA;
     }
 
-
+    public void desbloquear() {
+        this.estatus = EstatusCuenta.ACTIVA;
+    }
+    
+    
 
     public void abonar(BigDecimal monto) {
     MontoUtil.validarPositivo(monto);
