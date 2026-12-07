@@ -2,7 +2,6 @@ package mx.taller.cuentas.model;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -13,7 +12,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import jakarta.validation.constraints.AssertTrue;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
@@ -67,6 +65,15 @@ public class CuentaTest {
             new BigDecimal("-1"))
         );
     }
+
+    @Test 
+    @DisplayName("Ciclo 4: abonar saldo")
+    void abonarSaldo(){
+        cuenta.abonar(new BigDecimal("50.00"));
+        assertEquals(new BigDecimal("150.00"), cuenta.getSaldo());
+    }
+
+
 
     @Test 
     @DisplayName("Ciclo 8: Saldo insuficiente")

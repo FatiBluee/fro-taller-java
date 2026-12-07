@@ -40,4 +40,11 @@ public class Cuenta {
         saldo = saldo.subtract(monto);  
     }
 
+    public void abonar(BigDecimal monto) {
+        if(monto.compareTo(BigDecimal.ZERO)<0){
+            throw new MontoInvalidoException("El monto no puede ser menor que cero");
+        }
+        saldo = saldo.add(monto);
+    }
+
 }
