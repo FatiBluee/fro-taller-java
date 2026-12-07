@@ -3,6 +3,8 @@ package mx.taller.cuentas.model;
 import java.math.BigDecimal;
 
 import lombok.Getter;
+import mx.taller.cuentas.enums.EstatusCuenta;
+import mx.taller.cuentas.exception.CuentaBloqueadaException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
@@ -14,6 +16,7 @@ public class Cuenta {
     private String numero;
     private String nombre;
     private BigDecimal saldo;
+    private EstatusCuenta estatus;
 
     public Cuenta(String numero, String nombre, BigDecimal saldo) {
 
@@ -32,6 +35,7 @@ public class Cuenta {
         this.numero = numero;
         this.nombre = nombre;
         this.saldo = saldo;
+        this.estatus = EstatusCuenta.ACTIVA;
     }
 
     public void abonar(BigDecimal monto) {
@@ -43,7 +47,4 @@ public class Cuenta {
         MontoUtil.validarPositivo(monto);
         // validación de saldo suficiente y actualización de saldo
     }
-
-    
-
 }
