@@ -38,6 +38,12 @@ public class Cuenta {
         this.estatus = EstatusCuenta.ACTIVA;
     }
 
+    public void bloquear() {
+        this.estatus = EstatusCuenta.BLOQUEADA;
+    }
+
+
+
     public void abonar(BigDecimal monto) {
     MontoUtil.validarPositivo(monto);
     saldo = saldo.add(monto);

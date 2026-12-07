@@ -122,12 +122,18 @@ public class CuentaTest {
     }
 
     @Test
-    @DisplayName("9. Toda cuenta nueva nace ACTIVA")
+    @DisplayName("Ciclo 9: Toda cuenta nueva nace ACTIVA")
     void cuentaNuevaNaceActiva() {
         Cuenta nueva = new Cuenta("100000", "Ana Juarez", new BigDecimal("500.00"));
         assertEquals(EstatusCuenta.ACTIVA, nueva.getEstatus());
     }
 
+    @Test
+    @DisplayName("10. bloquear() deja la cuenta BLOQUEADA")
+    void bloquearDejaCuentaBloqueada() {
+        cuenta.bloquear();
+        assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
+    }
     
 
 }
