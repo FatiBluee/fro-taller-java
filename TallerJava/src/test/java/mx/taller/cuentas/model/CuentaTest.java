@@ -145,7 +145,7 @@ public class CuentaTest {
     }
 
     @Test
-    @DisplayName("12. Cuenta bloqueada rechaza abonos y no cambia el saldo")
+    @DisplayName("Ciclo 12: Cuenta bloqueada rechaza abonos y no cambia el saldo")
     void cuentaBloqueadaNoAceptaAbonos() {
         BigDecimal saldoInicial = cuenta.getSaldo();
         cuenta.bloquear();
@@ -153,6 +153,19 @@ public class CuentaTest {
         assertThrows(
             CuentaBloqueadaException.class,
             () -> cuenta.abonar(new BigDecimal("100.00"))
+        );
+        assertEquals(saldoInicial, cuenta.getSaldo());
+    }
+
+    @Test
+    @DisplayName("Ciclo 13: Cuenta bloqueada rechaza cargos y no cambia el saldo")
+    void cuentaBloqueadaNoAceptaCargos() {
+        BigDecimal saldoInicial = cuenta.getSaldo();
+        cuenta.bloquear();
+
+        assertThrows(
+            CuentaBloqueadaException.class,
+            () -> cuenta.cargar(new BigDecimal("50.00"))
         );
         assertEquals(saldoInicial, cuenta.getSaldo());
     }
