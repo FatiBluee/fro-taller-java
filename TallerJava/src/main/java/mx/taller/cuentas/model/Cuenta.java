@@ -37,6 +37,9 @@ public class Cuenta {
         if(saldo.compareTo(monto)<0){
             throw new SaldoInsuficienteException("Saldo insuficiente ");
         }
+        if( monto.compareTo(BigDecimal.ZERO)<=0){
+            throw new MontoInvalidoException("El monto no puede ser menor que 0");
+        }
         saldo = saldo.subtract(monto);  
     }
 

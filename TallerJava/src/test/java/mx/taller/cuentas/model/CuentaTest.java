@@ -95,7 +95,24 @@ public class CuentaTest {
         assertEquals(new BigDecimal("70.00"), cuenta.getSaldo());
     }
 
-    
+    @Test 
+    @DisplayName("Ciclo 7: Carga cero o negativo lanza MontoInvalidoException")
+    void cargaMontoIncorrecto(){
+        assertAll(
+            () -> assertThrows(
+                MontoInvalidoException.class,
+                () -> cuenta.cargar(new BigDecimal("0"))
+            ),
+            () -> assertThrows(
+                MontoInvalidoException.class,
+                () -> cuenta.cargar(new BigDecimal("-1"))
+            ),
+            () -> assertEquals(new BigDecimal("100.00"), cuenta.getSaldo()
+            )
+        );
+    }
+
+
     @Test 
     @DisplayName("Ciclo 8: Saldo insuficiente")
     void cargarMasQueElSaldoInsuficiente () {
