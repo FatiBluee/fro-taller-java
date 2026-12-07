@@ -46,15 +46,21 @@ public class Cuenta {
         this.estatus = EstatusCuenta.ACTIVA;
     }
     
-    
+    private void validarCuentaActiva() {
+        if (this.estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("La cuenta esta bloqueada");
+        }
+    }
 
     public void abonar(BigDecimal monto) {
     MontoUtil.validarPositivo(monto);
+    validarCuentaActiva();
     saldo = saldo.add(monto);
     }
 
     public void cargar(BigDecimal monto) {
         MontoUtil.validarPositivo(monto);
-        // validación de saldo suficiente y actualización de saldo
+        validarCuentaActiva();
+        saldo = saldo.subtract(monto);
     }
 }
