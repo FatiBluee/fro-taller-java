@@ -10,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import mx.taller.cuentas.service.NumeroCuentaService;
-import mx.taller.cuentas.service.impl.NumeroCuentaServiceImpl;
 
 @SpringBootTest
 class NumeroCuentaServiceContextTest {
