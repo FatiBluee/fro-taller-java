@@ -89,5 +89,18 @@ class CuentaServiceImplTest {
         assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.consultar(99L));
     }
 
+    //TEST 4
+    @Test 
+    @DisplayName ("P4: Lista de dos cuentas")
+    void listarDevuelveListasDeCuentas(){
+        Cuenta c1 = new Cuenta("1000000000", "Ana Lopez", new BigDecimal("100.00"));
+        c1.setId(1L);
+        Cuenta c2 = new Cuenta("1000000001", "Pedro Gomez", new BigDecimal("200.00"));
+        c1.setId(2L);
+        when(cuentaRepository.findAll()).thenReturn(List.of(c1, c2));
 
+        List<Cuenta> resultado = cuentaService.listar();
+
+        assertEquals(2, resultado.size());
+    }
 }
