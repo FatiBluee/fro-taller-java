@@ -3,12 +3,14 @@ package mx.taller.cuentas.service.impl;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.DisplayName;
@@ -18,6 +20,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.NumeroCuentaService;
@@ -77,5 +80,14 @@ class CuentaServiceImplTest {
 
         assertSame(cuenta, resultado);
     }
+
+    //TEST 3
+    @Test 
+    @DisplayName ("P3: Consultar con findByID vacio lanza exception")
+    void consultarConFindByIddVacio(){
+        when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+        assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.consultar(99L));
+    }
+
 
 }
