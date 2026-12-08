@@ -168,4 +168,20 @@ public class CuentaTest {
         );
         assertEquals(saldoInicial, cuenta.getSaldo());
     }
+    @Test
+    @DisplayName("Ciclo 14: actualizarTitular cambia el titular")
+    void actualizarTitularCambiaElTitular() {
+        cuenta.actualizarTitular("Ana María López");
+
+        assertEquals("Ana María López", cuenta.getNombre());
+    }
+
+    @Test
+    @DisplayName("Ciclo 15 (R1): actualizarTitular rechaza un titular vacío o nulo y no lo cambia")
+    void actualizarTitularVacioEsInvalido() {
+        assertAll(
+                () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular("  ")),
+                () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null)));
+        assertEquals("Rocio Juarez", cuenta.getNombre());
+    }
 }

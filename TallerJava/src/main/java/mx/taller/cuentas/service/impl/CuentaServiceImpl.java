@@ -10,6 +10,7 @@ import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.CuentaService;
 import mx.taller.cuentas.service.NumeroCuentaService;
+import mx.taller.cuentas.exception.CuentaConSaldoException;
 
 /**
  * Material base del módulo 6: esqueleto. Cada método se construye con una
@@ -46,11 +47,17 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public Cuenta actualizarTitular(Long id, String titular) {
-        throw new UnsupportedOperationException("Pendiente: actualizarTitular");
+        Cuenta cuenta = consultar(id);
+        cuenta.actualizarTitular(titular);
+        return cuentaRepository.save(cuenta);
     }
 
     @Override
     public void cerrar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: cerrar");
+        Cuenta cuenta = consultar(id);
+        if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) > 0) {
+            throw new CuentaConSaldoException("No se puede cerrar la cuenta " + cuenta.getNumero() + ": tiene saldo");
+        }
+        cuentaRepository.deleteById(id);
     }
 }

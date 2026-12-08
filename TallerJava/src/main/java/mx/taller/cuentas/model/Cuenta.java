@@ -7,6 +7,7 @@ import mx.taller.cuentas.enums.EstatusCuenta;
 import mx.taller.cuentas.exception.CuentaBloqueadaException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
+import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.util.MontoUtil;
 
 @Getter 
@@ -41,6 +42,17 @@ public class Cuenta {
         this.id = id;
     }
 
+    private static void validarTitular(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new DatoInvalidoException("El nombre es obligatorio");
+        }
+    }
+
+    public void actualizarTitular(String nombre) {
+        validarTitular(nombre);
+        this.nombre = nombre;
+    }
+
     public void bloquear() {
         this.estatus = EstatusCuenta.BLOQUEADA;
     }
@@ -64,6 +76,11 @@ public class Cuenta {
     public void cargar(BigDecimal monto) {
         MontoUtil.validarPositivo(monto);
         validarCuentaActiva();
+        if (saldo.compareTo(monto) < 0) {
+            throw new SaldoInsuficienteException("Saldo insuficiente para cargar " + monto);
+        }
         saldo = saldo.subtract(monto);
     }
+
+
 }
