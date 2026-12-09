@@ -1,0 +1,27 @@
+info:
+  name: 04 Abrir con titular vacío
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/cuentas"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "",
+        "saldoInicial": 50
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: 'Espera: 400 y { "codigo": "DATO_INVALIDO", ... }'

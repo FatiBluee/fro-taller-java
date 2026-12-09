@@ -1,0 +1,10 @@
+info:
+  name: cuentas-api
+  type: folder
+  seq: 1
+
+request:
+  auth:
+    type: basic
+    username: taller
+    password: taller123

@@ -1,0 +1,27 @@
+info:
+  name: 03 Abrir cuenta sin saldo
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/cuentas"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Bea Ruiz",
+        "saldoInicial": 0
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Espera: 201 y Location .../cuentas/2"

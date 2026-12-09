@@ -1,0 +1,13 @@
+info:
+  name: environments
+  type: folder
+  seq: 2
+
+request:
+  auth:
+    type: basic
+    username: taller
+    password: taller123
+  variables:
+    - name: baseUrl
+      value: http://localhost:8081
