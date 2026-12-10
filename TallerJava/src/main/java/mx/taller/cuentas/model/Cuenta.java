@@ -2,7 +2,17 @@ package mx.taller.cuentas.model;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import mx.taller.cuentas.enums.EstatusCuenta;
 import mx.taller.cuentas.exception.CuentaBloqueadaException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
@@ -10,14 +20,31 @@ import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.util.MontoUtil;
 
-@Getter 
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Entity
+@Getter
+@Table(name="cuenta")
+
 public class Cuenta {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "numero", unique = true)
     private String numero;
+
+    @Column(name = "nombre", length = 100)
     private String nombre;
+
+    @Column(name = "saldo", precision = 15, scale = 2)
     private BigDecimal saldo;
+
+    @Column(name = "estatus")
+    @Enumerated(EnumType.STRING)
     private EstatusCuenta estatus;
 
+
+    
     public Cuenta(String numero, String nombre, BigDecimal saldo) {
 
         // Ciclo 2: validar nombre
