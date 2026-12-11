@@ -1,0 +1,23 @@
+info:
+  name: 03B Crear cuenta
+  type: http
+  seq: 19
+
+http:
+  method: POST
+  url: "{{baseUrl}}/beneficiarios"
+  body:
+    type: json
+    data: |-
+      {
+        "alias": "Debito",
+        "numeroCuentaDestino": "1234567890",
+        "activo" : true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

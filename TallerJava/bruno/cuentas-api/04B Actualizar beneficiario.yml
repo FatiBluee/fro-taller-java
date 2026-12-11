@@ -1,0 +1,28 @@
+info:
+  name: 04B Actualizar beneficiario
+  type: http
+  seq: 19
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/beneficiarios/1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "alias": "Credito",
+        "numeroCuentaDestino": "12345678",
+        "activo" : true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Espera: 200 y la cuenta con el titular nuevo"
